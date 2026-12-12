@@ -1,0 +1,32 @@
+Data Science AI Training Project - Brief
+
+Goals
+The project aims to train a machine learning model that predicts customer churn
+from historical account and usage data. Success means a model that flags at-risk
+customers early enough for the retention team to act, with results that are
+explainable to non-technical stakeholders.
+
+Dataset
+The training data combines roughly two years of anonymized customer records:
+account attributes, monthly usage metrics, support ticket history, and billing
+events. Each record is labeled with whether the customer churned in the
+following 90 days. Personally identifiable information is removed before use.
+
+Preprocessing
+Raw data is cleaned to handle missing values, duplicate records, and outliers.
+Categorical fields are encoded, numeric features are scaled, and time-based
+features (such as usage trends over the last 3 and 6 months) are engineered.
+The data is split by time into training, validation, and test sets to avoid
+leakage, and class imbalance is addressed with resampling or class weights.
+
+Model Training
+A simple logistic regression serves as the baseline, followed by gradient
+boosted trees and a small neural network. Hyperparameters are tuned with
+cross-validation on the training set, and all experiments are tracked so that
+runs can be reproduced and compared.
+
+Evaluation
+Models are compared on the held-out test set using ROC-AUC, precision, recall,
+and F1, with particular attention to recall on churned customers. Feature
+importance and SHAP values are used to explain predictions, and the chosen
+model is checked for fairness across customer segments before deployment.
